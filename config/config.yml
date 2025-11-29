@@ -1,0 +1,271 @@
+# Configuration
+# Artion Medical – Tender Intelligence System
+
+# ============================================
+# SCRAPING CONFIGURATION
+# ============================================
+
+scraping:
+  general:
+    timeout: 30  # seconds per request
+    retries: 3  # max retry attempts
+    retry_delay: 5  # seconds between retries
+    user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  
+  # Tender Portal Configuration
+  tender_portals:
+    teyd:
+      enabled: true
+      name: "TEYD (TED/EU)"
+      frequency: "*/6 * * * *"  # Every 6 hours
+      url: "https://ted.europa.eu/TED/browse/browseByActivity.html"
+      search_keywords: ["medical", "hospital", "orthopaedic", "surgery", "wound", "vascular"]
+      
+    greek_portal:
+      enabled: true
+      name: "Greek Tender Portal"
+      frequency: "*/6 * * * *"
+      url: "https://epsilon.eeae.gr/portal/"
+      search_keywords: ["ιατρικό", "νοσοκομείο", "ορθοπεδικό"]
+      
+    cyprus_portal:
+      enabled: true
+      name: "Cyprus Tender Portal"
+      frequency: "*/6 * * * *"
+      url: "https://www.eprocurement.gov.cy/"
+      search_keywords: ["medical", "hospital", "orthopaedic"]
+  
+  # Hospital Scraping Configuration
+  hospitals:
+    enabled: true
+    frequency: "0 2 * * *"  # Daily 2 AM
+    parallel_threads: 5  # Concurrent hospital scraping
+    timeout_per_hospital: 30  # seconds
+    urls_config_file: "config/hospitals.yml"  # Hospital URLs
+  
+  # KIMDIS Integration
+  kimdis:
+    enabled: true
+    name: "ΚΗΜΔΗΣ (Greek Healthcare Contracts)"
+    frequency: "0 3 * * *"  # Daily 3 AM
+    api_url: "https://www.kimdis.gr/..."  # Update if API available
+    scraping_url: "https://www.kimdis.gr/contracts"
+    incremental_update_frequency: "0 * * * *"  # Hourly
+    # Try API first, fall back to scraping if unavailable
+    
+  # DIAVGEIA Integration
+  diavgeia:
+    enabled: true
+    name: "ΔΙΑΥΓΕΙΑ (Public Procurement Transparency)"
+    frequency: "0 4 * * *"  # Daily 4 AM
+    api_url: "https://diavgeia.gov.gr/api/"
+    incremental_update_frequency: "0 * * * *"  # Hourly
+    decision_types: ["award", "contract"]  # Filter decision types
+
+# ============================================
+# AI / LLM CONFIGURATION
+# ============================================
+
+ai:
+  openai:
+    enabled: true
+    api_key: "${OPENAI_API_KEY}"  # Set via environment variable
+    model: "gpt-4"  # or "gpt-3.5-turbo" for cost savings
+    temperature: 0.3  # Lower = more consistent
+    max_tokens: 2000
+    timeout: 60  # seconds
+    retry_attempts: 3
+  
+  # Medical Category Classification
+  categories:
+    - name: "Orthopaedics"
+      keywords: ["orthopedic", "bone", "joint", "implant", "prosthesis"]
+      priority: 1
+    
+    - name: "General Surgery"
+      keywords: ["surgical", "operating", "surgical instruments", "sutures"]
+      priority: 2
+    
+    - name: "Wound Care"
+      keywords: ["wound", "dressing", "bandage", "ulcer", "pressure"]
+      priority: 3
+    
+    - name: "Vascular Access"
+      keywords: ["catheter", "vascular", "iv", "infusion", "dialysis"]
+      priority: 4
+  
+  # PDF Processing
+  pdf_processing:
+    enabled: true
+    max_pages: 10  # Only process first 10 pages
+    max_file_size_mb: 50  # Skip if larger
+    timeout: 120  # seconds for PDF parsing
+    extraction_method: "pdfplumber"  # or "pypdf2"
+
+# ============================================
+# DUPLICATE DETECTION CONFIGURATION
+# ============================================
+
+deduplication:
+  enabled: true
+  fuzzy_match_threshold: 0.85  # 85% title similarity
+  date_window_days: 7  # Tenders within 7 days
+  fields_to_compare: ["title", "authority", "deadline"]
+
+# ============================================
+# REPORTING CONFIGURATION
+# ============================================
+
+reporting:
+  # Daily Schedule
+  schedule:
+    times: ["07:00", "12:00", "16:00"]  # Send at these times (24h format)
+    timezone: "Europe/Athens"  # IANA timezone
+  
+  # Email Configuration
+  email:
+    enabled: true
+    from: "reports@artion-medical.gr"
+    smtp_server: "${EMAIL_SMTP}"  # e.g., "smtp.gmail.com"
+    smtp_port: 587  # 587 for TLS, 465 for SSL
+    use_tls: true
+    username: "${EMAIL_USERNAME}"
+    password: "${EMAIL_PASSWORD}"  # Use app-specific password for Gmail
+    recipients:
+      - "ceo@artion-medical.gr"
+      - "procurement@artion-medical.gr"
+    cc: []
+    bcc: []
+  
+  # Google Sheets Integration
+  google_sheets:
+    enabled: true
+    spreadsheet_id: "${GOOGLE_SHEETS_ID}"  # Your Google Sheet ID
+    credentials_file: "config/google_credentials.json"  # OAuth2 credentials
+    
+    # Sheet names for different data types
+    sheets:
+      tenders: "Tenders"
+      contracts: "Contracts"
+      suppliers: "Suppliers"
+      hospitals: "Hospital Analysis"
+      daily_log: "Daily Log"
+  
+  # Local Backup Configuration
+  backup:
+    enabled: true
+    format: "json"  # "json" or "csv"
+    path: "./data/backups/"
+    retention_days: 90  # Keep backups for 90 days
+    compress: true  # Gzip compress old backups
+  
+  # Report Content Options
+  content:
+    include_tenders: true
+    include_contracts: true
+    include_supplier_analysis: true
+    include_hospital_analysis: true
+    include_ai_insights: true
+    top_opportunities_count: 10
+    deadline_alert_days: 7  # Alert for tenders due within 7 days
+
+# ============================================
+# LOGGING & MONITORING
+# ============================================
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "./logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log rotation
+  rotation:
+    max_size_mb: 10  # Rotate when log reaches 10MB
+    backup_count: 5  # Keep 5 backup logs
+  
+  # Error alerting
+  error_alerts:
+    enabled: true
+    email_on_error: true
+    error_email: "errors@artion-medical.gr"
+    alert_threshold: 5  # Alert after 5 consecutive errors
+
+# ============================================
+# DATA STORAGE
+# ============================================
+
+storage:
+  # Local JSON data
+  data_directory: "./data/"
+  
+  files:
+    tenders: "./data/tenders.json"
+    contracts: "./data/contracts.json"
+    suppliers: "./data/suppliers.json"
+    hospitals: "./data/hospitals_analysis.json"
+    cache: "./data/cache.json"
+  
+  # Cache settings
+  cache:
+    enabled: true
+    ttl_hours: 24  # Time to live
+    clear_on_startup: false
+
+# ============================================
+# PERFORMANCE TUNING
+# ============================================
+
+performance:
+  # Caching
+  cache_enabled: true
+  cache_ttl_hours: 6
+  
+  # Database
+  batch_insert_size: 100  # Batch writes to Google Sheets
+  
+  # Concurrency
+  max_threads: 10
+  max_processes: 2
+  
+  # Rate limiting
+  request_delay_ms: 500  # Delay between requests to avoid blocking
+  
+  # Memory
+  max_memory_mb: 512  # Alert if memory exceeds
+  stream_large_files: true  # Stream instead of loading entirely
+
+# ============================================
+# SYSTEM CONFIGURATION
+# ============================================
+
+system:
+  environment: "production"  # "development" or "production"
+  debug_mode: false
+  test_mode: false  # If true, don't send emails/update sheets
+  
+  # Temporary directory
+  temp_dir: "./tmp/"
+  
+  # Download directory for PDFs
+  pdf_dir: "./data/pdfs/"
+  
+  # Lock file (prevent concurrent runs)
+  lock_file: "./data/app.lock"
+  
+  # Proxy (if needed)
+  http_proxy: null
+  https_proxy: null
+
+# ============================================
+# HOSPITAL CONFIGURATION
+# See: config/hospitals.yml
+# ============================================
+
+hospitals_file: "config/hospitals.yml"
+
+# ============================================
+# CATEGORY MAPPING
+# See: config/categories.yml
+# ============================================
+
+categories_file: "config/categories.yml"

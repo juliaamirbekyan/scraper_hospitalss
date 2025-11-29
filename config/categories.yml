@@ -1,0 +1,176 @@
+# Medical Category Configuration
+# Artion Medical - Medical Device Categories
+
+categories:
+  - id: "ortho"
+    name: "Orthopaedics"
+    priority: 1
+    keywords:
+      - "orthopedic"
+      - "orthopaedic"
+      - "bone implant"
+      - "joint replacement"
+      - "prosthesis"
+      - "fracture fixation"
+      - "spinal"
+      - "vertebra"
+      - "hip"
+      - "knee"
+      - "shoulder"
+      - "ankle"
+      - "screw"
+      - "plate"
+      - "rod"
+      - "nail"
+      - "orthotic"
+      - "osteosynthesis"
+      - "arthroscopy"
+      - "trauma"
+    subcategories:
+      - "Hip Implants"
+      - "Knee Implants"
+      - "Spine"
+      - "Trauma & Fixation"
+      - "Foot & Ankle"
+      - "Shoulders"
+    artion_products: ["Hip Prosthesis", "Knee Implants", "Spinal Implants", "Trauma Screws"]
+    competitor_examples: ["Zimmer Biomet", "Stryker", "DePuy Synthes"]
+  
+  - id: "surgery"
+    name: "General Surgery"
+    priority: 2
+    keywords:
+      - "surgical"
+      - "general surgery"
+      - "operating room"
+      - "surgical instruments"
+      - "scalpel"
+      - "forceps"
+      - "retractor"
+      - "suture"
+      - "ligature"
+      - "gauze"
+      - "drape"
+      - "blade"
+      - "scissors"
+      - "needle"
+      - "dissection"
+      - "hemostasis"
+      - "laparoscopic"
+      - "endoscopic"
+      - "minimally invasive"
+    subcategories:
+      - "Surgical Instruments"
+      - "Sutures"
+      - "Hemostasis Products"
+      - "Surgical Drapes"
+      - "Laparoscopic Tools"
+    artion_products: ["Surgical Instruments", "Suture Sets", "Hemostatic Gauze"]
+    competitor_examples: ["Medtronic", "Johnson & Johnson", "Ethicon"]
+  
+  - id: "wound"
+    name: "Wound Care"
+    priority: 3
+    keywords:
+      - "wound"
+      - "dressing"
+      - "bandage"
+      - "ulcer"
+      - "pressure ulcer"
+      - "decubitus"
+      - "wound care"
+      - "adhesive"
+      - "plaster"
+      - "tape"
+      - "compress"
+      - "gauze"
+      - "cotton"
+      - "sterile"
+      - "disinfectant"
+      - "antiseptic"
+      - "antimicrobial"
+      - "hydrogel"
+      - "foam dressing"
+      - "silicone"
+    subcategories:
+      - "Advanced Wound Dressing"
+      - "Traditional Bandages"
+      - "Pressure Ulcer Products"
+      - "Skin Barrier"
+      - "Adhesive Products"
+    artion_products: ["Sterile Dressing", "Advanced Wound Care", "Pressure Relief"]
+    competitor_examples: ["Smith & Nephew", "Mölnlycke", "Coloplast"]
+  
+  - id: "vascular"
+    name: "Vascular Access"
+    priority: 4
+    keywords:
+      - "catheter"
+      - "vascular"
+      - "iv"
+      - "intravenous"
+      - "infusion"
+      - "cannula"
+      - "needle"
+      - "dialysis"
+      - "arteriovenous"
+      - "port"
+      - "central line"
+      - "picc"
+      - "fistula"
+      - "shunt"
+      - "tubing"
+      - "connector"
+      - "hub"
+      - "filter"
+      - "drip"
+    subcategories:
+      - "Peripheral Catheters"
+      - "Central Lines"
+      - "Dialysis Access"
+      - "Infusion Pumps"
+      - "Tubing & Connectors"
+    artion_products: ["IV Catheters", "Dialysis Access Kits", "Infusion Sets"]
+    competitor_examples: ["B. Braun", "Fresenius", "BD"]
+
+# Priority determines ranking when multiple categories match
+# Use priority order: 1 = highest, 4 = lowest
+
+# Sub-category mapping for detailed analysis
+subcategories_map:
+  "hip-prosthesis":
+    parent_category: "Orthopaedics"
+    keywords: ["hip", "femoral", "acetabular", "replacement"]
+  
+  "knee-implants":
+    parent_category: "Orthopaedics"
+    keywords: ["knee", "tibial", "patellar", "meniscal"]
+  
+  "surgical-instruments":
+    parent_category: "General Surgery"
+    keywords: ["instrument", "kit", "set", "handle"]
+  
+  "iv-catheters":
+    parent_category: "Vascular Access"
+    keywords: ["iv", "peripheral", "catheter", "gauge"]
+
+# Relevance scoring for AI classification
+relevance_scoring:
+  exact_category_match: 1.0  # Perfect match
+  keyword_match: 0.8  # Keyword found
+  subcategory_match: 0.9  # Sub-category match
+  partial_match: 0.5  # Partial match
+  no_match: 0.0  # Not medical
+
+# Confidence thresholds
+confidence_thresholds:
+  high_confidence: 0.85  # Definitely relevant
+  medium_confidence: 0.65  # Probably relevant
+  low_confidence: 0.40  # Maybe relevant
+  not_medical: 0.25  # Probably not medical
+
+# Filter settings
+filter_settings:
+  min_confidence_to_report: 0.65  # Only report medium+ confidence
+  include_low_confidence_with_keywords: true  # Report low if has keywords
+  flag_uncertain_for_review: true  # Flag medium confidence items

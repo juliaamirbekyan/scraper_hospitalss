@@ -1,0 +1,281 @@
+# Hospital Configuration
+# List of 25+ hospitals to monitor
+
+hospitals:
+  # Athens Hospitals
+  - id: 1
+    name: "Νοσοκομείο Αττικόν"
+    english_name: "Attikon Hospital"
+    city: "Athens"
+    region: "Attica"
+    website: "https://www.attikon.gr/procurement"
+    procurement_url: "https://www.attikon.gr/tenders"
+    estimated_annual_budget: 5000000
+    categories: ["Orthopaedics", "General Surgery", "Wound Care", "Vascular Access"]
+  
+  - id: 2
+    name: "Νοσοκομείο Λαϊκό"
+    english_name: "Laiko Hospital"
+    city: "Athens"
+    region: "Attica"
+    website: "https://www.laiko.gr"
+    procurement_url: "https://www.laiko.gr/procurement"
+    estimated_annual_budget: 4500000
+    categories: ["Orthopaedics", "General Surgery"]
+  
+  - id: 3
+    name: "Νοσοκομείο Ευαγγελισμός"
+    english_name: "Evangelismos Hospital"
+    city: "Athens"
+    region: "Attica"
+    website: "https://www.evangelismos.gr"
+    procurement_url: "https://www.evangelismos.gr/tenders"
+    estimated_annual_budget: 3500000
+    categories: ["Orthopaedics", "Vascular Access"]
+  
+  - id: 4
+    name: "ΓΝΑ Παναγιώτης και Αγλαΐα Κυριακού"
+    english_name: "Agia Sofia Children's Hospital"
+    city: "Athens"
+    region: "Attica"
+    website: "https://www.agia-sofia.gr"
+    procurement_url: "https://www.agia-sofia.gr/procurement"
+    estimated_annual_budget: 2000000
+    categories: ["Orthopaedics", "General Surgery"]
+  
+  - id: 5
+    name: "Νοσοκομείο 417"
+    english_name: "401 Military Hospital"
+    city: "Athens"
+    region: "Attica"
+    website: "https://www.417hospital.gr"
+    procurement_url: "https://www.417hospital.gr/tenders"
+    estimated_annual_budget: 2500000
+    categories: ["Orthopaedics", "Wound Care"]
+  
+  # Thessaloniki Hospitals
+  - id: 6
+    name: "ΑΠΘ Νοσοκομείο ΑΧΕΠΑ"
+    english_name: "AHEPA Hospital"
+    city: "Thessaloniki"
+    region: "Central Macedonia"
+    website: "https://www.ahepa.gr"
+    procurement_url: "https://www.ahepa.gr/procurement"
+    estimated_annual_budget: 4000000
+    categories: ["Orthopaedics", "General Surgery", "Vascular Access"]
+  
+  - id: 7
+    name: "Νοσοκομείο Παπανικολάου"
+    english_name: "Papanikolaou Hospital"
+    city: "Thessaloniki"
+    region: "Central Macedonia"
+    website: "https://www.papanikolaou.gr"
+    procurement_url: "https://www.papanikolaou.gr/tenders"
+    estimated_annual_budget: 3000000
+    categories: ["General Surgery", "Wound Care"]
+  
+  - id: 8
+    name: "Νοσοκομείο Γεννήματος"
+    english_name: "Gennimata Hospital"
+    city: "Thessaloniki"
+    region: "Central Macedonia"
+    website: "https://www.gennimata.gr"
+    procurement_url: "https://www.gennimata.gr/procurement"
+    estimated_annual_budget: 2500000
+    categories: ["Orthopaedics"]
+  
+  # Patras Hospitals
+  - id: 9
+    name: "ΠΓΝ Πατρών"
+    english_name: "University Hospital of Patras"
+    city: "Patras"
+    region: "Western Greece"
+    website: "https://www.uhosp-patras.gr"
+    procurement_url: "https://www.uhosp-patras.gr/procurement"
+    estimated_annual_budget: 2800000
+    categories: ["Orthopaedics", "General Surgery"]
+  
+  - id: 10
+    name: "Νοσοκομείο Άγιος Ανδρέας"
+    english_name: "Agios Andreas Hospital"
+    city: "Patras"
+    region: "Western Greece"
+    website: "https://www.agios-andres.gr"
+    procurement_url: "https://www.agios-andres.gr/tenders"
+    estimated_annual_budget: 1800000
+    categories: ["Wound Care", "Vascular Access"]
+  
+  # Larissa Hospitals
+  - id: 11
+    name: "ΠΓΝ Λάρισας"
+    english_name: "University Hospital of Larissa"
+    city: "Larissa"
+    region: "Thessaly"
+    website: "https://www.uhosp-larissa.gr"
+    procurement_url: "https://www.uhosp-larissa.gr/procurement"
+    estimated_annual_budget: 2200000
+    categories: ["Orthopaedics", "General Surgery", "Wound Care"]
+  
+  # Heraklion Hospitals
+  - id: 12
+    name: "Νοσοκομείο Βενιζέλειο"
+    english_name: "Venizeleio Hospital"
+    city: "Heraklion"
+    region: "Crete"
+    website: "https://www.venizeleio.gr"
+    procurement_url: "https://www.venizeleio.gr/tenders"
+    estimated_annual_budget: 1900000
+    categories: ["Orthopaedics"]
+  
+  - id: 13
+    name: "Νοσοκομείο Πανάγια"
+    english_name: "Panagia Hospital"
+    city: "Heraklion"
+    region: "Crete"
+    website: "https://www.panagia-hosp.gr"
+    procurement_url: "https://www.panagia-hosp.gr/procurement"
+    estimated_annual_budget: 1500000
+    categories: ["General Surgery", "Wound Care"]
+  
+  # Rhodes Hospitals
+  - id: 14
+    name: "Νοσοκομείο Ρόδου"
+    english_name: "Rhodes Hospital"
+    city: "Rhodes"
+    region: "South Aegean"
+    website: "https://www.rhodes-hospital.gr"
+    procurement_url: "https://www.rhodes-hospital.gr/procurement"
+    estimated_annual_budget: 1200000
+    categories: ["Orthopaedics"]
+  
+  # Ioannina Hospitals
+  - id: 15
+    name: "ΠΓΝ Ιωαννίνων"
+    english_name: "University Hospital of Ioannina"
+    city: "Ioannina"
+    region: "Epirus"
+    website: "https://www.uhosp-ioannina.gr"
+    procurement_url: "https://www.uhosp-ioannina.gr/tenders"
+    estimated_annual_budget: 1800000
+    categories: ["Orthopaedics", "General Surgery"]
+  
+  # Rion Hospitals
+  - id: 16
+    name: "Νοσοκομείο Ρίου"
+    english_name: "Rio Hospital"
+    city: "Rio"
+    region: "Western Greece"
+    website: "https://www.rio-hospital.gr"
+    procurement_url: "https://www.rio-hospital.gr/procurement"
+    estimated_annual_budget: 1000000
+    categories: ["General Surgery"]
+  
+  # Kalamata Hospitals
+  - id: 17
+    name: "Νοσοκομείο Καλαμάτας"
+    english_name: "Kalamata Hospital"
+    city: "Kalamata"
+    region: "Peloponnese"
+    website: "https://www.kalamata-hospital.gr"
+    procurement_url: "https://www.kalamata-hospital.gr/tenders"
+    estimated_annual_budget: 900000
+    categories: ["Wound Care", "Vascular Access"]
+  
+  # Volos Hospitals
+  - id: 18
+    name: "Νοσοκομείο Βόλου"
+    english_name: "Volos Hospital"
+    city: "Volos"
+    region: "Thessaly"
+    website: "https://www.volos-hospital.gr"
+    procurement_url: "https://www.volos-hospital.gr/procurement"
+    estimated_annual_budget: 1100000
+    categories: ["Orthopaedics"]
+  
+  # Kavala Hospitals
+  - id: 19
+    name: "Νοσοκομείο Καβάλας"
+    english_name: "Kavala Hospital"
+    city: "Kavala"
+    region: "Eastern Macedonia"
+    website: "https://www.kavala-hospital.gr"
+    procurement_url: "https://www.kavala-hospital.gr/tenders"
+    estimated_annual_budget: 800000
+    categories: ["General Surgery"]
+  
+  # Serres Hospitals
+  - id: 20
+    name: "Νοσοκομείο Σερρών"
+    english_name: "Serres Hospital"
+    city: "Serres"
+    region: "Eastern Macedonia"
+    website: "https://www.serres-hospital.gr"
+    procurement_url: "https://www.serres-hospital.gr/procurement"
+    estimated_annual_budget: 700000
+    categories: ["Wound Care"]
+  
+  # Komotini Hospitals
+  - id: 21
+    name: "Νοσοκομείο Κομοτηνής"
+    english_name: "Komotini Hospital"
+    city: "Komotini"
+    region: "Eastern Macedonia"
+    website: "https://www.komotini-hospital.gr"
+    procurement_url: "https://www.komotini-hospital.gr/tenders"
+    estimated_annual_budget: 600000
+    categories: ["General Surgery"]
+  
+  # Chania Hospitals
+  - id: 22
+    name: "Νοσοκομείο Χανίων"
+    english_name: "Chania Hospital"
+    city: "Chania"
+    region: "Crete"
+    website: "https://www.chania-hospital.gr"
+    procurement_url: "https://www.chania-hospital.gr/procurement"
+    estimated_annual_budget: 750000
+    categories: ["Orthopaedics", "Wound Care"]
+  
+  # Rethymno Hospitals
+  - id: 23
+    name: "Νοσοκομείο Ρεθύμνου"
+    english_name: "Rethymno Hospital"
+    city: "Rethymno"
+    region: "Crete"
+    website: "https://www.rethymno-hospital.gr"
+    procurement_url: "https://www.rethymno-hospital.gr/tenders"
+    estimated_annual_budget: 550000
+    categories: ["General Surgery"]
+  
+  # Lamia Hospitals
+  - id: 24
+    name: "Νοσοκομείο Λαμίας"
+    english_name: "Lamia Hospital"
+    city: "Lamia"
+    region: "Central Greece"
+    website: "https://www.lamia-hospital.gr"
+    procurement_url: "https://www.lamia-hospital.gr/procurement"
+    estimated_annual_budget: 650000
+    categories: ["Orthopaedics"]
+  
+  # Athens - Additional Hospital
+  - id: 25
+    name: "Νοσοκομείο Ίασω"
+    english_name: "Iaso Hospital"
+    city: "Athens"
+    region: "Attica"
+    website: "https://www.iaso.gr"
+    procurement_url: "https://www.iaso.gr/procurement"
+    estimated_annual_budget: 2300000
+    categories: ["Orthopaedics", "General Surgery", "Vascular Access"]
+  
+  # Additional 26th hospital
+  - id: 26
+    name: "ΑΠΘ Νοσοκομείο Αγ. Παύλος"
+    english_name: "Saint Paul Hospital"
+    city: "Thessaloniki"
+    region: "Central Macedonia"
+    website: "https://www.ag-pavlos.gr"
+    procurement_url: "https://www.ag-pavlos.gr/tenders"
+    estimated_annual_budget: 2100000
+    categories: ["Wound Care", "Vascular Access"]

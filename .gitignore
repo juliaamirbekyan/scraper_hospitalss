@@ -1,0 +1,80 @@
+# .gitignore
+# Artion Medical - Tender Intelligence System
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Credentials (NEVER commit)
+config/google_credentials.json
+config/*.key
+config/*.pem
+
+# Data & Logs
+logs/
+data/
+*.log
+*.json
+*.csv
+backups/
+tmp/
+
+# Cache
+.cache/
+*.cache
+.pytest_cache/
+
+# Test coverage
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.lock
+app.pid
+.test_results
